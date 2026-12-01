@@ -26,6 +26,13 @@ laptops = [
 ]
 
 
+def print_header(message):
+    print("")
+    print("==============================================")
+    print(message)
+    print("==============================================")
+
+
 def count_available(items):
     count = 0
     for item in items:
@@ -53,14 +60,11 @@ def menu():
 
 
 def go():
-    x = menu()
-    while x != MENU_MIN:
+    choice = menu()
+    while choice != MENU_MIN:
 
-        if x == 1:
-            print("")
-            print("==============================================")
-            print("Add an item")
-            print("==============================================")
+        if choice == 1:
+            print_header("Add an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -78,11 +82,8 @@ def go():
             else:
                 print("Invalid item type.")
 
-        elif x == 2:
-            print("")
-            print("==============================================")
-            print("Display available items")
-            print("==============================================")
+        elif choice == 2:
+            print_header("Display available items")
             for i in cameras:
                 if i[STATUS] == AVAILABLE:
                     print(i[TAG], i[DESC])
@@ -90,11 +91,8 @@ def go():
                 if i[STATUS] == AVAILABLE:
                     print(i[TAG], i[DESC])
 
-        elif x == 3:
-            print("")
-            print("==============================================")
-            print("Loan an item")
-            print("==============================================")
+        elif choice == 3:
+            print_header("Loan an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -104,33 +102,30 @@ def go():
                     if i[STATUS] == AVAILABLE:
                         print(i[TAG], i[DESC])
                 tag = input("Enter asset tag >")
-                d = input("Enter due date >")
+                due_date = input("Enter due date >")
                 for i in cameras:
                     if i[TAG] == tag:
                         if i[STATUS] == AVAILABLE:
                             i[STATUS] = LOANED
-                            i[DUE] = d
+                            i[DUE] = due_date
                             print("Camera", tag, "loaned out.")
             elif item_type == TYPE_LAPTOP:
                 for i in laptops:
                     if i[STATUS] == AVAILABLE:
                         print(i[TAG], i[DESC])
                 tag = input("Enter asset tag >")
-                d = input("Enter due date >")
+                due_date = input("Enter due date >")
                 for i in laptops:
                     if i[TAG] == tag:
                         if i[STATUS] == AVAILABLE:
                             i[STATUS] = LOANED
-                            i[DUE] = d
+                            i[DUE] = due_date
                             print("Laptop", tag, "loaned out.")
             else:
                 print("Invalid item type.")
 
-        elif x == 4:
-            print("")
-            print("==============================================")
-            print("Return an item")
-            print("==============================================")
+        elif choice == 4:
+            print_header("Return an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -152,14 +147,11 @@ def go():
             else:
                 print("Invalid item type.")
 
-        elif x == 5:
+        elif choice == 5:
             print("Cameras available:", count_available(cameras))
             print("Laptops available:", count_available(laptops))
 
-        else:
-            print("Invalid choice.")
-
-        x = menu()
+        choice = menu()
 
     print("Good bye.")
 
