@@ -104,24 +104,24 @@ def go():
                     if i[STATUS] == AVAILABLE:
                         print(i[TAG], i[DESC])
                 tag = input("Enter asset tag >")
-                due_date = input("Enter due date >")
+                d = input("Enter due date >")
                 for i in cameras:
                     if i[TAG] == tag:
                         if i[STATUS] == AVAILABLE:
                             i[STATUS] = LOANED
-                            i[DUE] = due_date
+                            i[DUE] = d
                             print("Camera", tag, "loaned out.")
             elif item_type == TYPE_LAPTOP:
                 for i in laptops:
                     if i[STATUS] == AVAILABLE:
                         print(i[TAG], i[DESC])
                 tag = input("Enter asset tag >")
-                due_date = input("Enter due date >")
+                d = input("Enter due date >")
                 for i in laptops:
                     if i[TAG] == tag:
                         if i[STATUS] == AVAILABLE:
                             i[STATUS] = LOANED
-                            i[DUE] = due_date
+                            i[DUE] = d
                             print("Laptop", tag, "loaned out.")
             else:
                 print("Invalid item type.")
@@ -162,10 +162,6 @@ def go():
         x = menu()
 
     print("Good bye.")
-
-
-def tag_unused():
-    return "___never___"
 
 
 go()
